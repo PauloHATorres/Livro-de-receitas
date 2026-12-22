@@ -1336,3 +1336,34 @@ body.dialogo-aberto { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
+
+#preparo {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 36px 0;
+  color: var(--marrom);
+  font-size: .9rem;
+}
+
+.colher {
+  transform-origin: 50px 43px;
+  transform: rotate(22deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .colher {
+    animation: mexer 2.4s linear infinite;
+  }
+}
+
+@keyframes mexer {
+  0%, 100% { transform: translate(0, -3px) rotate(19deg); }
+  12.5% { transform: translate(10px, -2px) rotate(25deg); }
+  25% { transform: translate(14px, 0) rotate(28deg); }
+  37.5% { transform: translate(10px, 2px) rotate(26deg); }
+  50% { transform: translate(0, 3px) rotate(21deg); }
+  62.5% { transform: translate(-10px, 2px) rotate(15deg); }
+  75% { transform: translate(-14px, 0) rotate(12deg); }
+  87.5% { transform: translate(-10px, -2px) rotate(14deg); }
+}

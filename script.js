@@ -51,25 +51,38 @@ const tipoFormaNova = document.getElementById("tipoFormaNova");
 const camposFormaNova = document.getElementById("camposFormaNova");
 const formaOriginalInfo = document.getElementById("formaOriginalInfo");
 
+const preparo = document.getElementById("preparo");
+const erroReceitas = document.getElementById("erroReceitas");
+erroReceitas.querySelector("button").addEventListener("click", carregarReceitas);
+
 async function carregarReceitas() {
+  for (const elemento of [erroReceitas, resultadoBusca, secaoFavoritas, secaoRecentes]) {
+    elemento.classList.add("escondido");
+  }
+  preparo.classList.remove("escondido");
+
   try {
-    listaFavoritas.innerHTML = "<p class='mensagem-lista'>Carregando favoritas...</p>";
-    listaReceitas.innerHTML = "<p class='mensagem-lista'>Carregando receitas...</p>";
-
     const resposta = await fetch(`${API_URL}?action=listar`);
+    if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
     const dados = await resposta.json();
-
-    receitas = dados.receitas || [];
-    aplicarFiltros();
+    if (dados.status === "erro" || !Array.isArray(dados.receitas)) {
+      throw new Error("Resposta inválida ao listar receitas");
+    }
+    receitas = dados.receitas;
+    if (modalCalculadora.open) preencherReceitasCalculadora();
   } catch (erro) {
     console.error(erro);
-    listaFavoritas.innerHTML = "<p class='mensagem-lista'>Não foi possível carregar suas receitas. <button type='button' class='btn-tentar-novamente'>Tentar novamente</button></p>";
-    listaFavoritas.querySelector("button").addEventListener("click", carregarReceitas);
-    listaReceitas.innerHTML = "<p class='mensagem-lista'>Erro ao carregar receitas.</p>";
+    erroReceitas.classList.remove("escondido");
+    return;
+  } finally {
+    preparo.classList.add("escondido");
   }
+  aplicarFiltros();
 }
 
 function aplicarFiltros() {
+  if (!preparo.classList.contains("escondido") || !erroReceitas.classList.contains("escondido")) return;
+
   const termo = busca.value.toLowerCase().trim();
   const favoritaSelecionada = filtroFavorita.value;
   const avaliacaoSelecionada = Number(filtroAvaliacao.value || 0);
