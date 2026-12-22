@@ -1,314 +1,34 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <title>Livro de Receitas</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <link rel="stylesheet" href="style.css?v=tigela-1">
-
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon-192.png">
-  <link rel="apple-touch-icon" href="icon-192.png">
-
-  <meta name="theme-color" content="#c8643b">
-</head>
-
-<body>
-  <main class="app-shell">
-
-    <header class="hero">
-      <div class="avatar-livro">
-        <img src="assets/avatar-mae.png" alt="Foto da dona do livro de receitas">
-      </div>
-
-
-      <div class="titulo-app">
-        <h1>Livro de Receitas</h1>
-        <span>da Família ♡</span>
-        <p>Receitas guardadas com carinho</p>
-      </div>
-
-      <div class="ornamento-hero">
-        <span></span>
-        <strong>♡</strong>
-        <span></span>
-      </div>
-    </header>
-
-    <div class="ferramentas-livro">
-    <section class="busca-box" aria-label="Buscar receitas">
-      <svg class="icone-busca" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>
-
-      <input
-        type="text"
-        id="busca"
-        aria-label="Buscar receita, ingrediente ou categoria"
-        placeholder="Buscar receita, ingrediente ou categoria..."
-      >
-
-      <button id="btnFiltros" type="button" aria-expanded="false" aria-controls="painelFiltros">
-        Filtros
-      </button>
-    </section>
-
-      <button id="btnCalculadora" class="botao-calculadora-hero" type="button" title="Ajustar receita">
-        <img src="assets/icone-medidor.png" alt="" class="icone-calculadora">
-        <span>Ajustar receita</span>
-      </button>
-    </div>
-
-    <section id="painelFiltros" class="painel-filtros escondido">
-      <label for="filtroFavorita">Favoritas
-      <select id="filtroFavorita">
-        <option value="">Todas as receitas</option>
-        <option value="Sim">♡ Apenas favoritas</option>
-      </select>
-
-      </label>
-      <label for="filtroAvaliacao">Avaliação
-      <select id="filtroAvaliacao">
-        <option value="">Todas as avaliações</option>
-        <option value="5">★★★★★</option>
-        <option value="4">★★★★ ou mais</option>
-        <option value="3">★★★ ou mais</option>
-        <option value="2">★★ ou mais</option>
-        <option value="1">★ ou mais</option>
-      </select>
-      </label>
-    </section>
-
-    <div class="acervo-controles">
-      <button id="btnTodasReceitas" type="button" aria-pressed="false">Todas as receitas</button>
-      <div id="resumoFiltros" role="status"></div>
-      <button id="btnLimparFiltros" type="button" class="escondido">Limpar filtros</button>
-    </div>
-
-    <div id="preparo" role="status" aria-live="polite">
-      <svg viewBox="0 0 100 80" width="88" height="70" aria-hidden="true">
-        <ellipse cx="50" cy="72" rx="23" ry="2" fill="var(--borda)"/>
-        <ellipse cx="50" cy="40" rx="38" ry="9" fill="var(--papel-2)" stroke="var(--terracota)" stroke-width="1.5"/>
-        <g class="colher" fill="var(--marrom)">
-          <path d="M48 43 47 9a3 3 0 0 1 6 0l-1 34Z"/>
-          <ellipse cx="50" cy="47" rx="7" ry="10"/>
-        </g>
-        <path d="M15 43 Q50 32 85 43 Q50 60 15 43" fill="var(--fundo)"/>
-        <path d="M30 43q10 3 23 1" fill="none" stroke="var(--papel)" stroke-linecap="round" stroke-width="1.6"/>
-        <path d="M12 40c0 12 76 12 76 0Q84 62 62 69l-1 2H39l-1-2Q16 62 12 40Z"
-              fill="var(--papel)" stroke="var(--terracota)" stroke-width="1.6" stroke-linejoin="round"/>
-        <path d="M15 48Q50 59 85 48" fill="none" stroke="var(--terracota)" stroke-width="1.3"/>
-      </svg>
-      Preparando as receitas…
-    </div>
-    <p id="erroReceitas" class="mensagem-lista escondido" role="alert">
-      Não foi possível carregar suas receitas.
-      <button type="button" class="btn-tentar-novamente">Tentar novamente</button>
-    </p>
-
-    <section id="resultadoBusca" class="secao escondido">
-      <div class="secao-topo">
-        <h2 id="tituloResultados">Resultados da busca</h2>
-      </div>
-
-      <section id="listaBusca" class="lista-receitas">
-      </section>
-    </section>
-
-    <section id="secaoFavoritas" class="secao escondido">
-      <div class="secao-topo">
-        <h2>♡ Favoritas</h2>
-
-        <button id="btnVerTodasFavoritas" class="btn-ver-todas" type="button">
-          Ver todas ›
-        </button>
-      </div>
-
-      <section id="listaFavoritas" class="favoritas-grid">
-      </section>
-    </section>
-
-    <section id="secaoRecentes" class="secao escondido">
-      <div class="secao-topo">
-        <h2>◷ Adicionadas recentemente</h2>
-      </div>
-
-      <section id="listaReceitas" class="recentes-lista">
-      </section>
-    </section>
-
-    <button id="btnNovaReceita" class="botao-flutuante" type="button">
-      <span aria-hidden="true">+</span> Nova receita
-    </button>
-
-  </main>
-
-  <section id="modalReceita" class="modal escondido" role="dialog" aria-modal="true" aria-labelledby="tituloReceitaDetalhe">
-    <div class="modal-conteudo">
-      <button class="fechar" id="fecharModal" type="button" aria-label="Fechar">×</button>
-      <div id="detalhesReceita"></div>
-    </div>
-  </section>
-
-  <section id="modalFormulario" class="modal escondido" role="dialog" aria-modal="true" aria-labelledby="tituloFormulario">
-    <div class="modal-conteudo">
-      <button class="fechar" id="fecharFormulario" type="button" aria-label="Fechar">×</button>
-
-      <h2 id="tituloFormulario">Nova Receita</h2>
-
-      <div id="avisoDescartar" class="aviso-descartar escondido" role="alert">
-        <p>Há alterações não salvas. Deseja continuar editando ou descartá-las?</p>
-        <div>
-          <button id="btnContinuarEdicao" type="button">Continuar editando</button>
-          <button id="btnDescartarEdicao" type="button">Descartar alterações</button>
-        </div>
-      </div>
-
-      <form id="formReceita">
-
-                <div class="importar-ia">
-          <label for="fotoReceitaIA">Fotos do caderno para transcrever com IA</label>
-          <p class="ajuda-campo">Escolha uma ou mais fotos. Revise os campos preenchidos antes de salvar.</p>
-
-          <input
-            type="file"
-            id="fotoReceitaIA"
-            accept="image/*"
-            multiple
-          >
-
-          <button
-            type="button"
-            id="btnLerReceitaIA"
-          >
-            ✨ Ler receita com IA
-          </button>
-        </div>
-
-        <label for="titulo" class="label-campo">Título da receita</label>
-        <input type="text" id="titulo" placeholder="Título da receita" required>
-
-        <label for="categorias" class="label-campo">Categorias</label>
-        <input type="text" id="categorias" placeholder="Categorias. Ex: bolo, sobremesa">
-
-        <label for="tempoMedio" class="label-campo">Tempo médio</label>
-        <input type="text" id="tempoMedio" placeholder="Tempo médio. Ex: 45 min">
-
-        <label for="rendimento" class="label-campo">Rendimento</label>
-        <input type="text" id="rendimento" placeholder="Rendimento. Ex: 8 porções">
-
-        <div class="grupo-forma-receita">
-          <label class="label-bloco">Forma da receita (opcional)</label>
-
-          <select id="tipoFormaReceita" aria-label="Tipo de forma da receita">
-            <option value="">Sem forma cadastrada</option>
-            <option value="retangular">Retangular / quadrada</option>
-            <option value="redonda">Redonda</option>
-          </select>
-
-          <div id="camposFormaReceita" class="campos-forma-receita escondido"></div>
-        </div>
-
-        <label for="ingredientes" class="label-campo">Ingredientes</label>
-        <textarea id="ingredientes" placeholder="Ingredientes" required></textarea>
-
-        <label for="modoPreparo" class="label-campo">Modo de preparo</label>
-        <textarea id="modoPreparo" placeholder="Modo de preparo" required></textarea>
-
-        <label for="foto" class="label-campo">Foto da receita</label>
-        <input type="file" id="foto" accept="image/*">
-
-        <label for="origemAutor" class="label-campo">Origem/Autor</label>
-        <input type="text" id="origemAutor" placeholder="Origem/Autor. Ex: Mãe, Vó, Internet">
-
-        <label for="favorita" class="label-campo">Favorita</label>
-        <select id="favorita">
-          <option value="Não">Favorita? Não</option>
-          <option value="Sim">Favorita? Sim</option>
-        </select>
-
-        <label for="avaliacao" class="label-campo">Avaliação</label>
-        <select id="avaliacao">
-          <option value="">Avaliação</option>
-          <option value="1">★</option>
-          <option value="2">★★</option>
-          <option value="3">★★★</option>
-          <option value="4">★★★★</option>
-          <option value="5">★★★★★</option>
-        </select>
-
-        <label for="observacoes" class="label-campo">Observações</label>
-        <textarea id="observacoes" placeholder="Observações"></textarea>
-
-        <button type="submit">
-          Salvar Receita
-        </button>
-      </form>
-    </div>
-  </section>
-
-
-  <section id="modalCalculadora" class="modal escondido" role="dialog" aria-modal="true" aria-labelledby="tituloCalculadora">
-    <div class="modal-conteudo modal-calculadora">
-      <button class="fechar" id="fecharCalculadora" type="button" aria-label="Fechar">×</button>
-
-      <h2 id="tituloCalculadora">Calculadora de Receita</h2>
-      <p class="texto-ajuda-calculadora">
-        Escolha uma receita e ajuste os ingredientes por rendimento ou pelo volume da forma cadastrada.
-      </p>
-
-      <div class="calculadora-card">
-        <label for="selectReceitaCalculadora">Receita</label>
-        <select id="selectReceitaCalculadora">
-          <option value="">Selecione uma receita...</option>
-        </select>
-      </div>
-
-      <div id="rendimentoOriginalInfo" class="rendimento-original-info">
-        <span>Rendimento original</span>
-        <strong>Selecione uma receita</strong>
-      </div>
-
-      <div class="calculadora-opcoes">
-        <button class="calc-opcao ativa" type="button" data-modo="rendimento">Por rendimento/peso</button>
-        <button class="calc-opcao" type="button" data-modo="forma">Por forma</button>
-      </div>
-
-      <div id="calcRendimento" class="calculadora-card calc-painel">
-        <label>
-          Novo rendimento
-          <input type="number" id="rendimentoNovoCalc" min="0" step="0.01" placeholder="Ex: 730">
-        </label>
-
-        <button id="btnCalcularRendimento" class="btn-calcular" type="button">
-          Calcular ajuste
-        </button>
-      </div>
-
-      <div id="calcForma" class="calculadora-card calc-painel escondido">
-        <h3>Forma original da receita</h3>
-        <div id="formaOriginalInfo" class="forma-original-info">
-          Selecione uma receita para ver a forma cadastrada.
-        </div>
-
-        <h3>Forma nova</h3>
-        <select id="tipoFormaNova" aria-label="Tipo de forma nova">
-          <option value="retangular">Retangular / quadrada</option>
-          <option value="redonda">Redonda</option>
-        </select>
-
-        <div id="camposFormaNova" class="campos-forma"></div>
-
-        <button id="btnCalcularForma" class="btn-calcular" type="button">
-          Calcular por volume da forma
-        </button>
-      </div>
-
-      <div id="resultadoCalculadora" class="resultado-calculadora escondido" role="status"></div>
-    </div>
-  </section>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="script.js?v=tigela-1"></script>
-</body>
+<!doctype html>
+<html lang="pt-BR" data-theme="terracota">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Livro de Receitas da Família</title>
+    <meta
+      name="description"
+      content="Receitas guardadas com carinho — livro de receitas familiar com busca, favoritas, coleções, calculadora de porções e formas, transcrição por foto e exportação em PDF."
+    />
+    <meta property="og:title" content="Livro de Receitas da Família" />
+    <meta
+      property="og:description"
+      content="Receitas guardadas com carinho — organize, ajuste e preserve as receitas da família."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#FFF7ED" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Parisienne&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-nfS_-LUT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-pYXyPiP_.css">
+  </head>
+  <body class="bg-canvas text-ink antialiased selection:bg-accent selection:text-accent-fg">
+    <div id="root"></div>
+  </body>
 </html>
