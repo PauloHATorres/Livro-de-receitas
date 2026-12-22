@@ -11,4 +11,4 @@ permissions:
 
 jobs:
   security:
-    uses: PauloHATorres/paulo-ci/.github/workflows/security-reusable.yml@1145cc7c609cf5d11678bba884eb732698d3491d
+    uses: PauloHATorres/paulo-ci/.github/workflows/security-reusable.yml@main
