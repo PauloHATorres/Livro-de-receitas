@@ -57,6 +57,7 @@ export function RecipeDetailModal({
   const [imgError, setImgError] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [pdfStatus, setPdfStatus] = useState<string>("");
+  const [pdfBusy, setPdfBusy] = useState(false);
 
   useEffect(() => {
     setImgError(false);
@@ -78,14 +79,17 @@ export function RecipeDetailModal({
   const checkedSet = new Set(checkedIndices);
   const isScaled = Math.abs(scaleFactor - 1) > 0.01;
 
-  const handleDownloadPdf = () => {
+  const handleDownloadPdf = async () => {
+    if (pdfBusy) return;
+    setPdfBusy(true);
+    setPdfStatus("Preparando PDF…");
     try {
-      exportRecipeToPdf(recipe, ownerName, scaleFactor);
-      setPdfStatus("PDF baixado com sucesso.");
+      const result = await exportRecipeToPdf(recipe, ownerName, scaleFactor);
+      setPdfStatus(recipe.photoUrl && !result.photoIncluded ? "PDF baixado. A foto estava indisponível." : "PDF baixado com sucesso.");
       window.setTimeout(() => setPdfStatus(""), 2800);
     } catch {
       setPdfStatus("Não foi possível gerar o PDF.");
-    }
+    } finally { setPdfBusy(false); }
   };
 
   return (
@@ -293,6 +297,8 @@ export function RecipeDetailModal({
                 <button
                   type="button"
                   onClick={handleDownloadPdf}
+                  disabled={pdfBusy}
+                  aria-busy={pdfBusy}
                   style={{
                     backgroundColor: "var(--c-detail-ink)",
                     color: "#FFFFFF",
@@ -300,7 +306,7 @@ export function RecipeDetailModal({
                   className="min-h-[52px] px-2 rounded-2xl hover:opacity-90 active:scale-[0.97] text-xs sm:text-sm font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 transition-all cursor-pointer"
                 >
                   <FileDown className="w-4 h-4 shrink-0" />
-                  <span className="truncate">Baixar PDF</span>
+                  <span className="truncate">{pdfBusy ? "Preparando…" : "Baixar PDF"}</span>
                 </button>
               </div>
 
